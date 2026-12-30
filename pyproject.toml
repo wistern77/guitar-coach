@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guitar-coach"
+version = "0.1.0"
+description = "Offline CLI & core engine (v1) for a rock/metal guitar practice assistant"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "numpy",
+    "scipy",
+    "librosa",
+    "soundfile",
+    "pyguitarpro",
+    "basic-pitch",
+    "pretty_midi",
+    "httpx",
+    "typer",
+    "rich",
+    "pytest",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# Stage 5 (--from-audio) backends. Kept out of the main dependencies because
+# audio-separator pulls in torch and both need a GPU + a model download; the
+# core module imports them lazily and raises an install hint when absent.
+audio = ["audio-separator", "muscriptor"]
+
+[project.scripts]
+guitar-coach = "cli:app"
+
+[tool.setuptools]
+packages = ["core"]
+py-modules = ["cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
